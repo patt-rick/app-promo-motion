@@ -33,6 +33,10 @@ You can read images, so you can watch your own output. QC catches most defects b
 6. Done when every frame scores 8 or more (frames mid-seam are judged as motion blur and are fine),
    `motion_check.py` shows no unexplained flags, and audio passes.
 
+For tutorials, follow the checks in `tutorial.md`. Planned pauses may cause `FROZEN` or "slideshow-ish" warnings.
+Review and explain each one. Promo-only scoring rules for varied layouts and striking moments don't lower a
+tutorial's score.
+
 ## Rubric (any of these caps the score)
 | Cap | Defect |
 |---|---|
@@ -79,6 +83,10 @@ You can read images, so you can watch your own output. QC catches most defects b
   cuts or at the end (a fade or a final hit).
 - With the generated track, `compose.py` prints the onset error per cut: under 5 ms on groove cuts.
 - Spectrogram of the music: band-limited percussion, no broadband noise wall, no aliasing.
+- **Narration:** `voice.py verify` passes, and the mastered file has AAC (`aac`), 48 kHz, made by `voice.py master` (`-b:a 320k`). `ffprobe` should show no more than about 330 kb/s. Speech-only or quiet audio can be much lower, which is fine. Overall loudness
+  can't show whether the music is too loud, so compare the voice and music separately. Between lines, compare the music
+  with the level of the spoken sections, not with silence. Check that effects don't cover any words. Measurements can't
+  judge how natural the voice sounds or whether words are said correctly, so report whether the user has listened.
 
 ## Delivery checks
 - `ffprobe` shows H.264, yuv420p, bt709, 30 fps, and `+faststart` (remux with `ffmpeg -c copy -movflags +faststart`).

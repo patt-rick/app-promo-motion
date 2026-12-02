@@ -95,6 +95,9 @@ fills a ring) and use it 2–3 times: early, middle, end.
   element still appears every 2–4 s. "Slideshow" (everything lands at once, then freezes) and "screensaver"
   (everything drifts forever) are both failures. Put a 0.3–0.7 s still beat (the dramatic comma) between an
   action and its payoff.
+- **Longer promos:** give each extra section a new idea, repeat the hit-and-stillness rhythm, and keep the reading
+  holds. With narration, `voice.py fit` sets each scene's minimum length, so a scene can be longer than these plans.
+  Tutorials follow `tutorial.md`.
 
 ## 2b. Spring motion (from the one-shape UI-motion technique)
 - Everything is a pure function of the frame: no CSS transitions, timers, or state carried between frames.

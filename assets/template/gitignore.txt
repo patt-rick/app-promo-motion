@@ -3,3 +3,6 @@ out
 .remotion
 captures
 .chrome-profile
+.voice
+.env
+.env.*

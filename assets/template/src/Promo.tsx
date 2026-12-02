@@ -2,7 +2,8 @@ import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile } from "remotion";
 import { Camera, Move, Seam } from "./components/Camera";
 import { End, FeatureA, FeatureB, Hook } from "./scenes/Examples";
-import { scenes, SceneId, TOTAL_FRAMES } from "./timeline";
+import { LINES, musicGain } from "./lib/narration";
+import { HAS_MUSIC, scenes, SceneId, TOTAL_FRAMES } from "./timeline";
 import { color } from "./tokens";
 
 const SCENES: Record<SceneId, React.FC> = { hook: Hook, featureA: FeatureA, featureB: FeatureB, end: End };
@@ -50,10 +51,18 @@ export const Promo: React.FC = () => (
             );
         })}
         {/* last-15-frame fade: harmless on the generated track (it rings out past the end), needed on custom tracks */}
-        <Audio
-            src={staticFile("audio/music.wav")}
-            volume={(f) => interpolate(f, [TOTAL_FRAMES - 15, TOTAL_FRAMES], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
-        />
+        {HAS_MUSIC && (
+            <Audio
+                src={staticFile("audio/music.wav")}
+                volume={(f) => musicGain(f) * interpolate(f, [TOTAL_FRAMES - 15, TOTAL_FRAMES], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+            />
+        )}
+        {/* narration from src/voice.ts (scripts/voice.py make); with no lines, nothing plays here */}
+        {LINES.map((l) => (
+            <Sequence key={l.id} from={l.from} durationInFrames={l.frames} layout="none" name={`voice: ${l.id}`}>
+                <Audio src={staticFile(l.src)} />
+            </Sequence>
+        ))}
         {SFX.map((s, i) => (
             <Sequence key={i} from={s.at} durationInFrames={45} layout="none">
                 <Audio src={staticFile(s.src)} volume={s.volume} />

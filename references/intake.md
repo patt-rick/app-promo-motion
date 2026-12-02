@@ -39,19 +39,24 @@ Ask for screen recordings at native resolution and 30–60 fps, plus stills of e
 
 ## The brief (ask together, offer defaults)
 1. **Who is it for, and what's the one-line promise?** This becomes the hook headline.
-2. **Which 3–6 features matter most?** Push back on more than 6 in 30 s.
+2. **Which 3–6 features matter most?** For a 30 s promo, push back on more than 6. A tutorial covers one task.
 3. **Where will it be posted?** That decides the format: 9:16 (Reels/TikTok/Shorts/Stories, the
    default for mobile apps), 16:9 (YouTube, website hero, desktop/web products), 1:1 (feeds).
    One format per layout. Never crop one format into another.
-4. **Length?** Default 20–30 s; 15 s for a single-feature ad. Social favours 15–30 s.
+4. **Promo or tutorial, and how long?** Promos default to 20–30 s, or 15 s for a single-feature ad. Longer is fine if
+   asked. For a tutorial, agree a maximum length, ask what the viewer should be able to do by the end, and read
+   `tutorial.md`.
 5. **Music?** (a) a bespoke generated track timed to the cuts (no licensing), in one of three styles:
    `groove` (upbeat Afro-house feel, consumer), `minimal` (clean tech, SaaS), or `calm` (premium,
    wellness). (b) Their own track, recommended for brands that need a very different sound; they must
-   have the rights. Ask for the file plus any section to start from.
+   have the rights. Ask for the file plus any section to start from. (c) No music, the default for tutorials.
 6. **Brand:** colours and font (read them from the code or CSS if you can), app icon/logo file,
    store link / CTA text, anything off-limits.
 7. **Reference style** (optional): a video or frame they like. If they have none, pick the
    direction yourself and show stills first.
+8. **Narration?** Optional for promos, and always included in tutorials. If they want it, ask what the video is for,
+   who will provide the voice, and which ElevenLabs plan they use, if any. A product with a paid tier is commercial.
+   Follow "Narration" in `audio.md`, including its key warning before Studio or any render. Never ask for an API key.
 
 ## What to capture (shot list)
 - A clean still of every screen in the storyboard, in its best state (scrolled to the good part).

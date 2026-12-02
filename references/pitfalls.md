@@ -37,6 +37,23 @@
 - `useVideoConfig().durationInFrames` inside a `<Sequence>` is the sequence's duration;
   `Camera` relies on that for its exit seams.
 
+## Narration
+- Don't run the scripts with `python -I`. It hides numpy and scipy when they're installed for the user only.
+- A parent folder, even the user's home folder, can be a Git repo. Give each video project its own repo
+  (`new_project.sh` does this). If `voice.py` says Git doesn't ignore the skill's `.env`, fix the `.gitignore` named in
+  the error.
+- Never put the ElevenLabs key in a project's `.env*` file. Remotion can expose it, even if Git ignores the file.
+  Follow "Set up ElevenLabs" in `audio.md` before starting Studio or rendering anything, including stills.
+- Don't edit, restore or move `voice.lock.json` or anything in `.voice/` while `make` or `--correct-to-free` is running.
+- After a power cut or crash during `make`, a missing `sending.json` doesn't prove that no credits were used. Windows
+  doesn't guarantee that folder changes are saved. Ask the user before sending anything (see "Narration" in `audio.md`).
+- On macOS or Linux, if `make` says it can't use a project folder with an input/output or "invalid argument" error,
+  the drive may not support folder syncs, such as some network or shared folders. Nothing was sent. Move the project
+  to a local disk.
+- Older projects need this line from the template's `.gitattributes` before they add narration:
+  `src/voice.ts text eol=lf`. Otherwise, a Windows clone can change the line endings in `voice.ts`, and `verify` fails.
+- Don't include `.env` in a ZIP, `.skill` package or installed copy. Git ignoring it doesn't keep it out of those.
+
 ## Device etiquette
 - Long-press on a home screen can hit the user's widgets or open search. Read the screenshot after
   every launcher interaction before tapping.

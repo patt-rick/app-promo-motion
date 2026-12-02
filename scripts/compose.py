@@ -26,6 +26,7 @@ Prints integrated LUFS, true peak, onset error per cut, per-scene loudness and s
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -40,7 +41,7 @@ PROJECT = Path.cwd()
 _cfg_path = PROJECT / "timeline.json"
 if not _cfg_path.exists():
     raise SystemExit("timeline.json not found - run from the promo project root (it defines bpm, style and scenes)")
-CFG = json.loads(_cfg_path.read_text())
+CFG = json.loads(_cfg_path.read_text(encoding="utf-8-sig"))
 _SCENES = sorted((CFG.get("scenes") or {"intro": [0, 4]}).values())  # tolerate an empty/partial file for --sfx-only
 STYLE = CFG.get("style") or "groove"
 
@@ -761,6 +762,10 @@ def main() -> None:
     print(f"  integrated loudness {integrated_lufs(music):.2f} LUFS, true peak {to_db(true_peak_env(music).max()):.2f} dBTP")
     report(music)
     write_wav("music.wav", music)
+    # lets voice.py verify check that this music was made for the current timeline (same keys as voicelib/music.py)
+    keys = ("bpm", "style", "scenes", "groove_start", "groove_end", "crash_beats", "fill_beats", "open_hat_beats", "swell_beats", "kick_gap_beats")
+    stamp = {"sha": hashlib.sha256((OUT_DIR / "music.wav").read_bytes()).hexdigest(), "inputs": {k: CFG.get(k) for k in keys}}
+    (OUT_DIR / "music.json").write_text(json.dumps(stamp, indent=2) + "\n", encoding="utf-8")
 
     write_sfx()
 

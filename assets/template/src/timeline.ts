@@ -3,7 +3,7 @@ import { BEAT_FRAMES } from "./beats";
 import { FPS } from "./tokens";
 
 // timeline.json (project root) is the ONE source of timing, shared with the music scripts:
-//   { "bpm", "music": "generated" | "custom", "style", "scenes": { id: [startBeat, endBeat] } }
+//   { "bpm", "music": "generated" | "custom" | "none", "style", "scenes": { id: [startBeat, endBeat] } }
 // Scenes are listed in order; each starts where the previous ends. compose.py reads the same file
 // (cuts = scene starts, drop = 2nd scene start, final hit = last scene start; that span must be whole bars).
 // beats.py (custom track) writes BEAT_FRAMES so every cut lands on a real beat of that track.
@@ -20,3 +20,6 @@ export const scenes = Object.fromEntries(
 
 export const TOTAL_BEATS = Math.max(...Object.values(beats).map(([, b]) => b));
 export const TOTAL_FRAMES = frameOf(TOTAL_BEATS);
+
+/** "music": "none" means there's no music file, so nothing may load one. */
+export const HAS_MUSIC = plan.music !== "none";
